@@ -11,6 +11,7 @@ package mx.itson.sistemacajeroautomatico.modelo;
 public class Cuenta {
     // Atributos
     private int numeroCuenta;
+    private int pin;
     private double saldo;
     
     // Constructores
@@ -18,6 +19,12 @@ public class Cuenta {
     
     public Cuenta(int numeroCuenta, double saldo) {
         this.numeroCuenta = numeroCuenta;
+        this.saldo = saldo;
+    }
+
+    public Cuenta(int numeroCuenta, int pin, double saldo) {
+        this.numeroCuenta = numeroCuenta;
+        this.pin = pin;
         this.saldo = saldo;
     }
     
@@ -33,5 +40,11 @@ public class Cuenta {
     }
     public void setSaldo(double saldo) {
         this.saldo = saldo;
+    }
+    public int getPin() {
+        return pin;
+    }
+    public void setPin(int pin) {
+        this.pin = pin;
     }
 }
