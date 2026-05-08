@@ -8,19 +8,19 @@ package mx.itson.sistemacajeroautomatico.modelo;
  *
  * @author dag13
  */
-public class Usuario {
+public class UsuarioModel {
     // Atributos
     private int id;
     private String nombre;
     private String apellido;
     private String direccion;
     private String correo;
-    private Cuenta cuenta;
+    private CuentaModel cuenta;
     
     // Constructores
-    public Usuario(){}
+    public UsuarioModel(){}
 
-    public Usuario(int id, String nombre, String apellido, String direccion, String correo, Cuenta cuenta) {
+    public UsuarioModel(int id, String nombre, String apellido, String direccion, String correo, CuentaModel cuenta) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -29,7 +29,7 @@ public class Usuario {
         this.cuenta = cuenta;
     }
     
-    public Usuario(String nombre, String apellido){
+    public UsuarioModel(String nombre, String apellido){
         this.nombre = nombre;
         this.apellido = apellido;
     }
@@ -65,10 +65,10 @@ public class Usuario {
     public void setCorreo(String correo) {
         this.correo = correo;
     }
-    public Cuenta getCuenta() {
+    public CuentaModel getCuenta() {
         return cuenta;
     }
-    public void setCuenta(Cuenta cuenta) {
+    public void setCuenta(CuentaModel cuenta) {
         this.cuenta = cuenta;
     }
 }

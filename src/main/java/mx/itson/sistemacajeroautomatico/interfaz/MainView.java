@@ -5,8 +5,8 @@
 package mx.itson.sistemacajeroautomatico.interfaz;
 
 import javax.swing.JOptionPane;
-import mx.itson.sistemacajeroautomatico.modelo.Cuenta;
-import mx.itson.sistemacajeroautomatico.modelo.Usuario;
+import mx.itson.sistemacajeroautomatico.modelo.CuentaModel;
+import mx.itson.sistemacajeroautomatico.modelo.UsuarioModel;
 
 /**
  *
@@ -14,8 +14,8 @@ import mx.itson.sistemacajeroautomatico.modelo.Usuario;
  */
 public class MainView extends javax.swing.JFrame {
     //Se crean instancias de prueba
-    Cuenta cuenta = new Cuenta(2312, 1000);
-    Usuario usuario = new Usuario("Juan","Pérez");
+    CuentaModel cuenta = new CuentaModel(2312, 1000);
+    UsuarioModel usuario = new UsuarioModel("Juan","Pérez");
     
     public MainView() {
         this.setTitle("Cajero automático");
@@ -68,7 +68,7 @@ public class MainView extends javax.swing.JFrame {
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(0, 204, 204));
+        jPanel3.setBackground(new java.awt.Color(0, 153, 153));
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "¿Qué operación desea realizar?", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 0, 0))); // NOI18N
 
         btnConsulta.setBackground(new java.awt.Color(255, 102, 102));
@@ -238,7 +238,8 @@ public class MainView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnTransferenciaActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        JOptionPane.showMessageDialog(this,"Todavía no se implementa un sistema de inicio de sesión, por lo que el usuario y la cuenta se encuentran\nhardcodeados en la clase MainView.");
+        //JOptionPane.showMessageDialog(this,"Todavía no se implementa un sistema de inicio de sesión, por lo que el usuario y la cuenta se encuentran\nhardcodeados en la clase MainView.");
+        this.dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
 
     /**

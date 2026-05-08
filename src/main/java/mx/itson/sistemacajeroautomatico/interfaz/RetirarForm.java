@@ -5,7 +5,7 @@
 package mx.itson.sistemacajeroautomatico.interfaz;
 
 import javax.swing.JOptionPane;
-import mx.itson.sistemacajeroautomatico.modelo.Cuenta;
+import mx.itson.sistemacajeroautomatico.modelo.CuentaModel;
 import mx.itson.sistemacajeroautomatico.negocio.CajeroService;
 
 /**
@@ -17,14 +17,14 @@ public class RetirarForm extends javax.swing.JDialog {
     // Se crea una instancia de CajeroService
     CajeroService cajeroService = new CajeroService();
     //Se declara variable "cuenta" de tipo Cuenta que tomará el valor del parámetro del constructor
-    Cuenta cuenta;
+    CuentaModel cuenta;
     
     public RetirarForm(java.awt.Frame parent, boolean modal) {
         //super(parent, modal);
         //initComponents();
     }
 
-    public RetirarForm(java.awt.Frame parent, boolean modal, Cuenta cuenta) {
+    public RetirarForm(java.awt.Frame parent, boolean modal, CuentaModel cuenta) {
         super(parent, modal);
         this.setTitle("Retirar efectivo");
         //Se asigna la cuenta actual a la variable "cuenta" por medio del parámetro del constructor
@@ -166,8 +166,15 @@ public class RetirarForm extends javax.swing.JDialog {
     
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         try{
-            cajeroService.retirar(cuenta, Double.parseDouble(tfMontoRetirar.getText()));
-            this.actualizarComponenetes();
+            if(cajeroService.retirar(cuenta, Double.parseDouble(tfMontoRetirar.getText()))){
+                this.actualizarComponenetes();
+                JOptionPane.showMessageDialog(this,"Retiro Exitoso!\nTu saldo actual es: "+cuenta.getSaldo());
+                this.dispose();
+            } else{
+                JOptionPane.showMessageDialog(this,"No tienes fondos suficientes para retirar esa cantidad!");
+                tfMontoRetirar.setText("");
+            }
+            
         } catch(Exception e){
             tfMontoRetirar.setText("");
             JOptionPane.showMessageDialog(this,"Error al intentar retirar; por favor, inténtelo de nuevo");

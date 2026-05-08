@@ -5,8 +5,8 @@
 package mx.itson.sistemacajeroautomatico.interfaz;
 
 import javax.swing.JOptionPane;
-import mx.itson.sistemacajeroautomatico.modelo.Cuenta;
-import mx.itson.sistemacajeroautomatico.modelo.Usuario;
+import mx.itson.sistemacajeroautomatico.modelo.CuentaModel;
+import mx.itson.sistemacajeroautomatico.modelo.UsuarioModel;
 import mx.itson.sistemacajeroautomatico.negocio.CajeroService;
 
 /**
@@ -18,15 +18,15 @@ public class ConsultaView extends javax.swing.JDialog {
     // Se crea una instancia de CajeroService
     CajeroService cajeroService = new CajeroService();
     //Se declara variable "cuenta" de tipo Cuenta que tomará el valor del parámetro del constructor
-    Cuenta cuenta;
-    Usuario usuario;
+    CuentaModel cuenta;
+    UsuarioModel usuario;
     
     public ConsultaView(java.awt.Frame parent, boolean modal) {
         //super(parent, modal);
         //initComponents();
     }
 
-    public ConsultaView(java.awt.Frame parent, boolean modal, Cuenta cuenta, Usuario usuario) {
+    public ConsultaView(java.awt.Frame parent, boolean modal, CuentaModel cuenta, UsuarioModel usuario) {
         super(parent, modal);
         this.setTitle("Consulta");
         //Se asigna la cuenta actual a la variable "cuenta" por medio del parámetro del constructor

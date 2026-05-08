@@ -4,7 +4,7 @@
  */
 package mx.itson.sistemacajeroautomatico.negocio;
 
-import mx.itson.sistemacajeroautomatico.modelo.Cuenta;
+import mx.itson.sistemacajeroautomatico.modelo.CuentaModel;
 
 /**
  *
@@ -12,7 +12,7 @@ import mx.itson.sistemacajeroautomatico.modelo.Cuenta;
  */
 public class CajeroService {
     // Retiro
-    public boolean retirar(Cuenta cuenta, double monto) {
+    public boolean retirar(CuentaModel cuenta, double monto) {
         if (monto <= 0) return false;
         if (cuenta.getSaldo() >= monto) {
             cuenta.setSaldo(cuenta.getSaldo() - monto);
@@ -22,7 +22,7 @@ public class CajeroService {
     }
 
     // Depósito
-    public boolean depositar(Cuenta cuenta, double monto) {
+    public boolean depositar(CuentaModel cuenta, double monto) {
         if (monto <= 0) return false;
         cuenta.setSaldo(cuenta.getSaldo() + monto);
         return true;
@@ -35,7 +35,7 @@ public class CajeroService {
     */
 
     // Transferencia
-    public boolean transferir(Cuenta origen, Cuenta destino, double monto) {
+    public boolean transferir(CuentaModel origen, CuentaModel destino, double monto) {
         if (monto <= 0) return false;
         if (origen.getSaldo() >= monto) {
             origen.setSaldo(origen.getSaldo() - monto);
