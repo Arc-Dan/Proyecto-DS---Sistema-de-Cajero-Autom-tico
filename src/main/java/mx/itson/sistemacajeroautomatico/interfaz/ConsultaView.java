@@ -7,7 +7,7 @@ package mx.itson.sistemacajeroautomatico.interfaz;
 import javax.swing.JOptionPane;
 import mx.itson.sistemacajeroautomatico.modelo.CuentaModel;
 import mx.itson.sistemacajeroautomatico.modelo.UsuarioModel;
-import mx.itson.sistemacajeroautomatico.negocio.CajeroService;
+import mx.itson.sistemacajeroautomatico.desarrollo.CajeroService;
 
 /**
  *
